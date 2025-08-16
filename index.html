@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rushant Gautam | Class 5 Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f172a;        /* slate-900 */
+      --card: #111827;      /* gray-900 */
+      --muted: #9ca3af;     /* gray-400 */
+      --text: #e5e7eb;      /* gray-200 */
+      --accent: #22d3ee;    /* cyan-400 */
+      --accent2: #a78bfa;   /* violet-400 */
+      --ring: rgba(34, 211, 238, 0.3);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(167,139,250,0.15), transparent),
+                  radial-gradient(1000px 500px at 110% 10%, rgba(34,211,238,0.12), transparent),
+                  var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 24px auto;
+      padding: 16px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 20px;
+      align-items: center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.1);
+      background: #0b1220;
+      display: grid;
+      place-items: center;
+    }
+    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .avatar-empty { color: var(--muted); font-size: 14px; text-align: center; padding: 12px; }
+
+    .title {
+      font-weight: 800;
+      font-size: clamp(22px, 3.5vw, 34px);
+      line-height: 1.15;
+      margin: 0 0 6px 0;
+      letter-spacing: 0.2px;
+      text-shadow: 0 10px 40px rgba(167,139,250,0.25);
+    }
+    .subtitle { color: var(--muted); margin: 0 0 8px 0; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .tag {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(167,139,250,0.12);
+      border: 1px solid rgba(167,139,250,0.25);
+      font-size: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .card {
+      grid-column: span 12;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .card h2 { margin: 0 0 10px 0; font-size: 18px; letter-spacing: 0.3px; }
+    .card p { color: var(--text); opacity: 0.95; }
+    .muted { color: var(--muted); }
+
+    .list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .list li { display: flex; align-items: center; gap: 10px; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.08s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(34,211,238,0.6); box-shadow: 0 10px 22px rgba(34,211,238,0.15); }
+
+    .accent { color: var(--accent); }
+    .accent2 { color: var(--accent2); }
+
+    .footer { text-align: center; color: var(--muted); margin: 20px 0 6px; font-size: 12px; }
+
+    @media (min-width: 720px) {
+      .card.half { grid-column: span 6; }
+      .card.third { grid-column: span 4; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="avatar-wrap">
+        <!-- Photo Placeholder -->
+        <img id="photoPreview" alt="Your photo will appear here" style="display:none" />
+        <div id="avatarEmpty" class="avatar-empty">Photo halna yaha click/choose garnuhos ↓</div>
+      </div>
+
+      <div>
+        <h1 class="title">
+          Rushant Gautam <span class="accent">•</span> <span class="accent2">Portfolio</span>
+        </h1>
+        <p class="subtitle">Class <strong>5</strong> • Age <strong>11</strong> • School: <strong>Motherland</strong></p>
+        <div class="tags">
+          <span class="tag">Student</span>
+          <span class="tag">Curious Learner</span>
+          <span class="tag">Grade 5</span>
+        </div>
+        <div class="btn-row">
+          <label class="btn" for="photoInput">Upload Photo</label>
+          <button class="btn" id="printBtn" title="Print or save as PDF">Print / Save PDF</button>
+        </div>
+        <input id="photoInput" type="file" accept="image/*" style="position:absolute;left:-9999px;" />
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card half">
+        <h2>About Me</h2>
+        <p>Hello! I am <strong>Rushant Gautam</strong>, a student of <strong>Class 5</strong> studying at <strong>Motherland</strong> school. I love learning new things and building cool projects. 😊</p>
+        <ul class="list muted">
+          <li>📚 Favorite Subjects: English, Science, Computer</li>
+          <li>🎮 Hobbies: Drawing, Games, Reading</li>
+          <li>🏆 Goal: Learn coding and make awesome websites</li>
+        </ul>
+      </article>
+
+      <article class="card half">
+        <h2>Quick Info</h2>
+        <ul class="list">
+          <li>👤 <strong>Name:</strong> <span class="muted">Rushant Gautam</span></li>
+          <li>🎒 <strong>Class:</strong> <span class="muted">5</span></li>
+          <li>🎂 <strong>Age:</strong> <span class="muted">11</span></li>
+          <li>🏫 <strong>School:</strong> <span class="muted">Motherland</span></li>
+        </ul>
+      </article>
+
+      <article class="card third">
+        <h2>Projects</h2>
+        <p class="muted"></p>
+        <ul class="list muted">
+          <li>• Quiz (Classwork)</li>
+          <li>• </li>
+          <li>• Speling compition</li>
+        </ul>
+      </article>
+
+      <article class="card third">
+        <h2>Skills</h2>
+        <ul class="list">
+          <li>💻 Basic Computer</li>
+          <li>⌨️ Typing Practice</li>
+          <li>🧠 Creative Thinking</li>
+        </ul>
+      </article>
+
+      <article class="card third">
+        <h2>Contact</h2>
+        <p class="muted">(Optional) You can write your parent's contact here:</p>
+        <ul class="list">
+          <li>📧 Email: Rushantgautam4@gmail.com <span class="muted">—</span></li>
+          <li>📞 Phone: 9849395729 <span class="muted">—</span></li>
+        </ul>
+      </article>
+    </section>
+
+    <p class="footer">Made with ❤ for Rushant's portfolio.</p>
+  </div>
+
+  <script>
+    const input = document.getElementById('photoInput');
+    const img = document.getElementById('photoPreview');
+    const empty = document.getElementById('avatarEmpty');
+    const printBtn = document.getElementById('printBtn');
+
+    input.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        img.src = reader.result;
+        img.style.display = 'block';
+        empty.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Click placeholder to open file chooser
+    document.querySelector('.avatar-wrap').addEventListener('click', () => {
+      input.click();
+    });
+
+    // Print/Save as PDF
+    printBtn.addEventListener('click', () => {
+      window.print();
+    });
+  </script>
+</body>
+</html>
